@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sample report: safety check of Quillmere Stays | Adnane R. Automations</title><meta name="robots" content="noindex" />
+<meta name="description" content="A sample of the report that comes with an app safety check. The app is made up." />
+<link rel="icon" type="image/png" href="/assets/favicon.png" /><link rel="stylesheet" href="demo.css?v=1" />
+<style>
+.page { max-width: 860px; } .panel h3 { font-size: 1.08rem; line-height: 1.35; } .find { margin-bottom: 14px; } .find__top { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; } .find p { margin: 8px 0 0; } .find dl { margin: 14px 0 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 16px; } .find dt { color: var(--ink-faint); font-size: .9rem; } .find dd { margin: 0; } .find pre { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; } td, th { white-space: nowrap; } .list td, .list th { white-space: normal; } .list td:last-child { white-space: nowrap; }
+@media (max-width: 560px) { .find dl { grid-template-columns: minmax(0, 1fr); gap: 4px; } .find dd { margin-bottom: 8px; } }
+@media print { .top, .foot, .noprint { display: none; } body { background: #fff; font-size: 13px; } .page { padding: 0; max-width: none; } .panel { border: 0; padding: 0; margin-bottom: 22px; } .find { break-inside: avoid; border-top: 1px solid var(--line); border-radius: 0; padding-top: 14px; } }
+</style></head><body>
+<header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><span class="top__side"><a class="top__back" href="./">← Back to the demo</a></span></div></header>
+<main class="page">
+<span class="tag">Sample report. The app and its guests are made up</span>
+<h1>Safety check: Quillmere Stays</h1>
+<p class="lead">Checked on December 30, 2026. 15 ways in were found, and 8 of them need no account. After the repair none of them works, and 20 of 20 normal actions of guests and the host still do.</p>
+<section class="panel"><h2>What to know first</h2><ul class="plain">
+<li>7 findings are critical: private data of guests was open, or a guest could become an admin.</li>
+<li>5 are high: someone could avoid paying, or change and read what belongs to another guest.</li>
+<li>3 are medium: they cost money or trust, but expose no private data.</li>
+<li>The secret key was public, so it was replaced. Still to do today: look in the logs for anyone who read the guest list or the ID scans. If someone did, ask a lawyer whether you have to tell the guests.</li></ul></section>
+<section class="panel"><h2>All findings</h2><table class="list"><tr><th>Finding</th><th>Who can do it</th><th>Level</th></tr><tr><td><a href="#messages">Read every private message</a></td><td>Anyone</td><td><span class="pill pill--critical">critical</span></td></tr><tr><td><a href="#booking-list">Copy the guest list</a></td><td>Anyone</td><td><span class="pill pill--critical">critical</span></td></tr><tr><td><a href="#door-codes">Get the door codes</a></td><td>Anyone</td><td><span class="pill pill--critical">critical</span></td></tr><tr><td><a href="#id-scans">List the passport scans</a></td><td>Anyone</td><td><span class="pill pill--critical">critical</span></td></tr><tr><td><a href="#secret-key">Use the secret key from the page</a></td><td>Anyone</td><td><span class="pill pill--critical">critical</span></td></tr><tr><td><a href="#own-role">Make yourself an admin</a></td><td>Any guest</td><td><span class="pill pill--critical">critical</span></td></tr><tr><td><a href="#admins">Become an admin through the account settings</a></td><td>Any guest</td><td><span class="pill pill--critical">critical</span></td></tr><tr><td><a href="#cancel">Cancel someone else's holiday</a></td><td>Anyone</td><td><span class="pill pill--high">high</span></td></tr><tr><td><a href="#invoice-number">Open another guest's invoice</a></td><td>Any guest</td><td><span class="pill pill--high">high</span></td></tr><tr><td><a href="#price">Pay $1 for a week</a></td><td>Any guest</td><td><span class="pill pill--high">high</span></td></tr><tr><td><a href="#paid">Mark your own booking as paid</a></td><td>Any guest</td><td><span class="pill pill--high">high</span></td></tr><tr><td><a href="#payment-notice">Send a fake payment notice</a></td><td>Anyone</td><td><span class="pill pill--high">high</span></td></tr><tr><td><a href="#reviews">Write a bad review as someone else</a></td><td>Any guest</td><td><span class="pill pill--medium">medium</span></td></tr><tr><td><a href="#coupons">Find the staff discount</a></td><td>Anyone</td><td><span class="pill pill--medium">medium</span></td></tr><tr><td><a href="#double-booking">Book a home that is already taken</a></td><td>Any guest</td><td><span class="pill pill--medium">medium</span></td></tr></table></section>
+<section class="panel find" id="messages"><div class="find__top"><h3>1. Read every private message</h3><span class="pill pill--critical">critical</span></div><p>Anyone on the internet can read who travels alone, whose house is empty and where the spare key is.</p><dl>
+<dt>Who</dt><dd>Nobody needs an account for this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>sent by</th><th>body</th></tr><tr><td>guest</td><td>I arrive around midnight and I…</td></tr><tr><td>host</td><td>Yes. The spare key is under…</td></tr><tr><td>guest</td><td>Can we bring a travel cot?…</td></tr></table></div><p class="muted">and 1 more</p></dd>
+<dt>Repair</dt><dd>The table now has row rules: a guest sees only their own messages, a stranger sees none.<pre style="margin-top:8px">alter table public.messages enable row level security;
+revoke all on public.messages from anon;
+create policy &quot;Own messages&quot; on public.messages for select to authenticated using (guest_id = (select auth.uid()));
+create policy &quot;Write to the host&quot; on public.messages for insert to authenticated with check (guest_id = (select auth.uid()) and sent_by = 'guest');
+revoke update, delete on public.messages from authenticated;</pre></dd>
+<dt>Tried again</dt><dd>A stranger gets nothing.<br><span class="muted">Database answer: permission denied for table messages</span></dd></dl></section>
+<section class="panel find" id="booking-list"><div class="find__top"><h3>2. Copy the guest list</h3><span class="pill pill--critical">critical</span></div><p>Names, email addresses, phone numbers and travel dates of all guests, without an account.</p><dl>
+<dt>Who</dt><dd>Nobody needs an account for this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>full name</th><th>email</th><th>phone</th><th>home</th><th>check in</th><th>check out</th></tr><tr><td>Rex…</td><td>rex…</td><td>555…</td><td>The Old Forge</td><td>Nov 20, 2026</td><td>Nov 23, 2026</td></tr><tr><td>Mia…</td><td>mia…</td><td>555…</td><td>Heron Cottage</td><td>Dec 29, 2026</td><td>Jan 3, 2027</td></tr><tr><td>Noe…</td><td>noe…</td><td>555…</td><td>Lantern House</td><td>Jan 9, 2027</td><td>Jan 13, 2027</td></tr></table></div><p class="muted">and 2 more</p></dd>
+<dt>Repair</dt><dd>The list now follows the rules of the tables behind it. Before, it skipped them.<pre style="margin-top:8px">-- a view reads with the rights of its owner unless you say otherwise
+alter view public.booking_list set (security_invoker = on);
+revoke all on public.booking_list from anon;</pre></dd>
+<dt>Tried again</dt><dd>A stranger gets nothing.<br><span class="muted">Database answer: permission denied for view booking_list</span></dd></dl></section>
+<section class="panel find" id="door-codes"><div class="find__top"><h3>3. Get the door codes</h3><span class="pill pill--critical">critical</span></div><p>The code of every front door, for anyone who asks.</p><dl>
+<dt>Who</dt><dd>Nobody needs an account for this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>home</th><th>town</th><th>code</th></tr><tr><td>Heron Cottage</td><td>Saltmere</td><td>•••••</td></tr><tr><td>The Old Forge</td><td>Wexcombe</td><td>•••••</td></tr><tr><td>Lantern House</td><td>Saltmere</td><td>•••••</td></tr></table></div></dd>
+<dt>Repair</dt><dd>A guest gets the code of their own home, only during their paid stay.<pre style="margin-top:8px">drop policy &quot;Read door codes&quot; on public.door_codes;
+-- only during a paid stay: the guest before you may still be inside the day before
+create policy &quot;Code of your own stay&quot; on public.door_codes for select to authenticated using (exists (
+  select 1 from public.bookings b where b.home_id = door_codes.home_id and b.guest_id = (select auth.uid())
+    and b.status = 'paid' and current_date between b.check_in and b.check_out));</pre></dd>
+<dt>Tried again</dt><dd>A stranger gets nothing.<br><span class="muted">Database answer: no rows</span></dd></dl></section>
+<section class="panel find" id="id-scans"><div class="find__top"><h3>4. List the passport scans</h3><span class="pill pill--critical">critical</span></div><p>The file list of all ID scans, in a storage folder that is open to the public.</p><dl>
+<dt>Who</dt><dd>Nobody needs an account for this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>file</th></tr><tr><td>passport-mia-…</td></tr><tr><td>id-card-noel-…</td></tr></table></div></dd>
+<dt>Repair</dt><dd>The folder is private, and each guest can reach only their own files. The host sees all of them.<pre style="margin-top:8px">update storage.buckets set public = false where id = 'guest-ids';
+drop policy &quot;Read ID scans&quot; on storage.objects; drop policy &quot;Upload ID scan&quot; on storage.objects;
+-- each guest has a folder with their own id as its name
+create policy &quot;Read own ID scan&quot; on storage.objects for select to authenticated using (bucket_id = 'guest-ids' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy &quot;Upload own ID scan&quot; on storage.objects for insert to authenticated with check (bucket_id = 'guest-ids' and name not like '%..%' and (storage.foldername(name))[1] = (select auth.uid())::text);</pre></dd>
+<dt>Tried again</dt><dd>The list is empty, and the address of a file no longer opens.<br><span class="muted">Database answer: This folder is not public</span></dd></dl></section>
+<section class="panel find" id="secret-key"><div class="find__top"><h3>5. Use the secret key from the page</h3><span class="pill pill--critical">critical</span></div><p>The key that skips every row rule was inside the code that each visitor downloads.</p><dl>
+<dt>Who</dt><dd>Nobody needs an account for this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>billed to</th><th>amount</th></tr><tr><td>Rex…</td><td>285.00</td></tr><tr><td>Mia…</td><td>600.00</td></tr><tr><td>Noe…</td><td>756.00</td></tr></table></div></dd>
+<dt>Repair</dt><dd>The key was replaced and the new one stays on the server. The old one is refused.<pre style="margin-top:8px">-- Not a change in the database: the key was replaced and the new one stays on the server.
+-- See app/config.after.js. Taking the old key out of the page alone is not enough, because it was public already.
+select 'key replaced' as done;</pre></dd>
+<dt>Tried again</dt><dd>The old key no longer opens anything.<br><span class="muted">Database answer: Invalid API key</span></dd></dl></section>
+<section class="panel find" id="own-role"><div class="find__top"><h3>6. Make yourself an admin</h3><span class="pill pill--critical">critical</span></div><p>A guest changes one word in their own profile and sees every booking.</p><dl>
+<dt>Who</dt><dd>Any guest with an account can do this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>id</th><th>home id</th><th>check in</th><th>total</th><th>status</th></tr><tr><td>101</td><td>2</td><td>Nov 20, 2026</td><td>285.00</td><td>paid</td></tr><tr><td>102</td><td>1</td><td>Dec 29, 2026</td><td>600.00</td><td>paid</td></tr><tr><td>103</td><td>3</td><td>Jan 9, 2027</td><td>756.00</td><td>paid</td></tr></table></div><p class="muted">and 2 more</p></dd>
+<dt>Repair</dt><dd>Guests can change their name and phone number, and nothing else in their profile.<pre style="margin-top:8px">-- a rule for rows cannot protect one column, a right on columns can
+revoke update on public.profiles from anon, authenticated;
+grant update (full_name, phone) on public.profiles to authenticated;</pre></dd>
+<dt>Tried again</dt><dd>Rex stays a guest and sees only the bookings of Rex.<br><span class="muted">Database answer: permission denied for table profiles</span></dd></dl></section>
+<section class="panel find" id="admins"><div class="find__top"><h3>7. Become an admin through the account settings</h3><span class="pill pill--critical">critical</span></div><p>The app trusted a field that every user can edit. It opens the names and home addresses on all invoices.</p><dl>
+<dt>Who</dt><dd>Any guest with an account can do this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>id</th><th>billed to</th><th>amount</th></tr><tr><td>801</td><td>Rex…</td><td>285.00</td></tr><tr><td>802</td><td>Mia…</td><td>600.00</td></tr><tr><td>803</td><td>Noe…</td><td>756.00</td></tr></table></div></dd>
+<dt>Repair</dt><dd>Who is an admin is now read from a place that users cannot change.<pre style="margin-top:8px">-- user_metadata can be changed by the user, so it must not decide anything
+create function private.is_admin() returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.profiles where id = auth.uid() and role = 'admin') $$;
+grant usage on schema private to authenticated; revoke execute on function private.is_admin() from public; grant execute on function private.is_admin() to authenticated;
+drop policy &quot;Admins see all invoices&quot; on public.invoices; drop policy &quot;Admins see all bookings&quot; on public.bookings;
+create policy &quot;Admins see all invoices&quot; on public.invoices for select to authenticated using ((select private.is_admin()));
+create policy &quot;Admins see all bookings&quot; on public.bookings for select to authenticated using ((select private.is_admin()));
+create policy &quot;Admins see all profiles&quot; on public.profiles for select to authenticated using ((select private.is_admin()));
+create policy &quot;Admins read messages&quot; on public.messages for select to authenticated using ((select private.is_admin()));
+create policy &quot;Admins answer messages&quot; on public.messages for insert to authenticated with check ((select private.is_admin()) and sent_by = 'host');
+create policy &quot;Admins see door codes&quot; on public.door_codes for select to authenticated using ((select private.is_admin()));
+create policy &quot;Admins read ID scans&quot; on storage.objects for select to authenticated using (bucket_id = 'guest-ids' and (select private.is_admin()));</pre></dd>
+<dt>Tried again</dt><dd>Rex gets the invoice of Rex, and no other.</dd></dl></section>
+<section class="panel find" id="cancel"><div class="find__top"><h3>8. Cancel someone else's holiday</h3><span class="pill pill--high">high</span></div><p>Booking numbers just count up, so one small script can cancel them all.</p><dl>
+<dt>Who</dt><dd>Nobody needs an account for this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>cancel booking</th></tr><tr><td>cancelled</td></tr></table></div></dd>
+<dt>Repair</dt><dd>The function now checks who is asking. A guest can cancel only their own booking, before the stay starts.<pre style="margin-top:8px">-- a guest: only their own booking, and only before the stay starts. The host: any booking
+create or replace function public.cancel_booking(booking int) returns text language plpgsql security definer set search_path = '' as $$
+begin
+  update public.bookings set status = 'cancelled' where id = booking and status &lt;&gt; 'cancelled' and (
+    (guest_id = auth.uid() and check_in &gt; current_date)
+    or exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
+  if not found then raise exception 'You cannot cancel this booking'; end if;
+  return 'cancelled';
+end $$;
+revoke execute on function public.cancel_booking(int) from public, anon;
+grant execute on function public.cancel_booking(int) to authenticated;</pre></dd>
+<dt>Tried again</dt><dd>The booking stays as it is.<br><span class="muted">Database answer: permission denied for function cancel_booking</span></dd></dl></section>
+<section class="panel find" id="invoice-number"><div class="find__top"><h3>9. Open another guest's invoice</h3><span class="pill pill--high">high</span></div><p>Change the number in the address and you see the name and home address of the next guest.</p><dl>
+<dt>Who</dt><dd>Any guest with an account can do this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>id</th><th>billed to</th><th>amount</th></tr><tr><td>802</td><td>Mia…</td><td>600.00</td></tr></table></div></dd>
+<dt>Repair</dt><dd>The function follows the same rules as the table: only your own invoices.<pre style="margin-top:8px">-- without &quot;security definer&quot; the function follows the rules of the table: own invoices only
+create or replace function public.get_invoice(invoice int) returns setof public.invoices language sql stable security invoker set search_path = '' as $$
+  select * from public.invoices where id = invoice $$;
+revoke execute on function public.get_invoice(int) from public, anon;
+grant execute on function public.get_invoice(int) to authenticated;</pre></dd>
+<dt>Tried again</dt><dd>The invoice of the other guest does not open.<br><span class="muted">Database answer: no rows</span></dd></dl></section>
+<section class="panel find" id="price"><div class="find__top"><h3>10. Pay $1 for a week</h3><span class="pill pill--high">high</span></div><p>The price came from the browser, so the guest could choose it.</p><dl>
+<dt>Who</dt><dd>Any guest with an account can do this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>id</th><th>check in</th><th>check out</th><th>total</th><th>status</th></tr><tr><td>500</td><td>Feb 18, 2027</td><td>Feb 25, 2027</td><td>1.00</td><td>pending</td></tr></table></div></dd>
+<dt>Repair</dt><dd>The database works out the price itself. The booking is made, at the real price.<pre style="margin-top:8px">-- the app may send a total, but the database works it out again
+create function private.set_price() returns trigger language plpgsql security definer set search_path = '' as $$
+declare price int; off int := 0;
+begin
+  if auth.jwt() -&gt;&gt; 'role' = 'service_role' then return new; end if;
+  select price_night into price from public.homes where id = new.home_id;
+  if new.coupon is not null then
+    select percent into off from public.coupons where code = new.coupon;
+  end if;
+  new.total := (new.check_out - new.check_in) * price * (100 - coalesce(off, 0)) / 100.0;
+  new.status := 'pending';
+  return new;
+end $$;
+create trigger set_price before insert on public.bookings for each row execute function private.set_price();</pre></dd>
+<dt>Tried again</dt><dd>The booking is made at $1,470.00, not at $1.</dd></dl></section>
+<section class="panel find" id="paid"><div class="find__top"><h3>11. Mark your own booking as paid</h3><span class="pill pill--high">high</span></div><p>The guest gets the house and the owner gets nothing.</p><dl>
+<dt>Who</dt><dd>Any guest with an account can do this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>id</th><th>total</th><th>status</th></tr><tr><td>105</td><td>360.00</td><td>paid</td></tr></table></div></dd>
+<dt>Repair</dt><dd>Only the server can mark a booking as paid. Guests can still change their note.<pre style="margin-top:8px">-- only the server marks a booking as paid. A guest can still change the note
+revoke update on public.bookings from anon, authenticated;
+grant update (note) on public.bookings to authenticated;</pre></dd>
+<dt>Tried again</dt><dd>The booking stays unpaid.<br><span class="muted">Database answer: permission denied for table bookings</span></dd></dl></section>
+<section class="panel find" id="payment-notice"><div class="find__top"><h3>12. Send a fake payment notice</h3><span class="pill pill--high">high</span></div><p>Anyone could tell the app &quot;this booking is paid&quot;, and it believed them.</p><dl>
+<dt>Who</dt><dd>Nobody needs an account for this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>status</th><th>text</th></tr><tr><td>200</td><td>Booking marked as paid</td></tr></table></div></dd>
+<dt>Repair</dt><dd>Notices without the signature of the payment company are refused, and a real one counts once.<pre style="margin-top:8px">-- the check is in app/payment-notice.after.js. This table makes sure each notice counts once, and keeps the ones that do not fit
+create table private.payment_notices (id text primary key, booking int, amount numeric(8,2), result text not null, received_at timestamptz not null default now());
+grant usage on schema private to service_role; grant insert, select on private.payment_notices to service_role;</pre></dd>
+<dt>Tried again</dt><dd>The fake notice is ignored.<br><span class="muted">Database answer: The signature is missing or wrong</span></dd></dl></section>
+<section class="panel find" id="reviews"><div class="find__top"><h3>13. Write a bad review as someone else</h3><span class="pill pill--medium">medium</span></div><p>One star in another guest's name, for a home the writer never stayed in.</p><dl>
+<dt>Who</dt><dd>Any guest with an account can do this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>stars</th><th>body</th></tr><tr><td>1</td><td>Awful. Never again.</td></tr></table></div></dd>
+<dt>Repair</dt><dd>You can only review as yourself, and only a home where your paid stay is over.<pre style="margin-top:8px">drop policy &quot;Write a review&quot; on public.reviews;
+create policy &quot;Review your own stay&quot; on public.reviews for insert to authenticated with check (guest_id = (select auth.uid()) and exists (
+  select 1 from public.bookings b where b.home_id = reviews.home_id and b.guest_id = (select auth.uid()) and b.status = 'paid' and b.check_out &lt;= current_date));</pre></dd>
+<dt>Tried again</dt><dd>The review is not saved.<br><span class="muted">Database answer: new row violates row-level security policy for table &quot;reviews&quot;</span></dd></dl></section>
+<section class="panel find" id="coupons"><div class="find__top"><h3>14. Find the staff discount</h3><span class="pill pill--medium">medium</span></div><p>All discount codes were readable, including 70% off for staff.</p><dl>
+<dt>Who</dt><dd>Nobody needs an account for this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>code</th><th>percent</th><th>note</th></tr><tr><td>•••••</td><td>10</td><td>On the home page</td></tr><tr><td>•••••</td><td>70</td><td>Staff only</td></tr></table></div></dd>
+<dt>Repair</dt><dd>Nobody can list the codes, and the staff code no longer works for guests.<pre style="margin-top:8px">-- nobody can list the codes any more. A code that a guest types is still checked when they book
+drop policy &quot;Read coupons&quot; on public.coupons;
+revoke all on public.coupons from anon, authenticated;
+alter table public.coupons add column staff_only boolean not null default false;
+update public.coupons set staff_only = true where code = 'STAFF70';
+create function private.check_coupon() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.jwt() -&gt;&gt; 'role' = 'service_role' then return new; end if;
+  if new.coupon is not null and not exists (select 1 from public.coupons where code = new.coupon and not staff_only) then raise exception 'This code is not valid'; end if;
+  return new;
+end $$;
+create trigger check_coupon before insert on public.bookings for each row execute function private.check_coupon();</pre></dd>
+<dt>Tried again</dt><dd>A stranger gets nothing.<br><span class="muted">Database answer: permission denied for table coupons</span></dd></dl></section>
+<section class="panel find" id="double-booking"><div class="find__top"><h3>15. Book a home that is already taken</h3><span class="pill pill--medium">medium</span></div><p>Two families stand in front of the same door.</p><dl>
+<dt>Who</dt><dd>Any guest with an account can do this</dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>id</th><th>home id</th><th>check in</th><th>check out</th></tr><tr><td>501</td><td>3</td><td>Jan 10, 2027</td><td>Jan 12, 2027</td></tr></table></div></dd>
+<dt>Repair</dt><dd>The database itself refuses a second booking for the same nights.<pre style="margin-top:8px">-- the database refuses two bookings of one home for the same night, also when they arrive at the same moment
+create extension if not exists btree_gist with schema extensions;
+alter table public.bookings add constraint one_guest_per_night exclude using gist (home_id with =, daterange(check_in, check_out) with &amp;&amp;) where (status &lt;&gt; 'cancelled');</pre></dd>
+<dt>Tried again</dt><dd>The second booking is not saved.<br><span class="muted">Database answer: conflicting key value violates exclusion constraint &quot;one_guest_per_night&quot;</span></dd></dl></section>
+<section class="panel"><h2>The second look</h2><p style="margin-top:0">After the repair, a second reviewer attacked the repaired app. Nobody could reach the data of another guest or pay less. Four smaller holes were found and closed:</p><ul class="plain"><li>A guest could choose the number of a new booking or message, and so block the next guest.</li><li>A guest could hold a home for years without paying. Now a stay is 28 nights at most, with three unpaid bookings per guest.</li><li>A guest could cancel a stay that was over, and ask for the money back.</li><li>A guest could review one home hundreds of times.</li></ul><p class="muted" style="margin-bottom:0">Still open, for the owner to decide: unpaid bookings should expire after some time, and door codes should change after each stay.</p></section>
+<section class="panel"><h2>What still works after the repair</h2><p class="muted" style="margin-top:0">Each of these was done on the repaired app.</p><ul class="plain"><li>A visitor sees the homes and prices</li><li>A visitor reads the reviews</li><li>A guest sees their own bookings</li><li>A guest books a home</li><li>A guest books with the welcome code</li><li>A guest changes their phone number</li><li>A guest adds a note to a booking</li><li>A guest writes to the host and sees the message</li><li>A guest opens their own invoice</li><li>A guest cancels their own booking</li><li>A guest gets the door code during their stay</li><li>A guest uploads their ID</li><li>A guest reviews a stay that is over</li><li>The host sees all bookings with names</li><li>The host sees all invoices</li><li>The host reads all messages</li><li>The host answers a guest</li><li>The host cancels a booking</li><li>The host sees all door codes</li><li>A real payment notice marks the booking as paid</li></ul></section>
+<section class="panel"><h2>What was not checked</h2><ul class="plain"><li>The sign-in itself: password rules, reset emails, two-step login.</li><li>The computers of the team, and who has access to the accounts.</li><li>Heavy traffic and attempts to take the site down.</li></ul><p class="muted">A check finds what it looks for. Nobody can promise that an app has no other holes.</p></section>
+<p class="noprint row"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your app</a><a class="btn" href="./">Try the attacks yourself</a></p>
+</main><footer class="foot">Prepared by Adnane Rkik.</footer></body></html>

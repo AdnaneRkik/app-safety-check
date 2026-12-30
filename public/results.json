@@ -1,0 +1,162 @@
+{
+ "date": "2026-12-30",
+ "attacks": {
+  "messages": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": true
+  },
+  "booking-list": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": true
+  },
+  "door-codes": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": false
+  },
+  "id-scans": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": true
+  },
+  "cancel": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": true
+  },
+  "secret-key": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": false
+  },
+  "own-role": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": false
+  },
+  "admins": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": true
+  },
+  "invoice-number": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": true
+  },
+  "price": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": false
+  },
+  "paid": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": false
+  },
+  "reviews": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": true
+  },
+  "coupons": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": false
+  },
+  "double-booking": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": false
+  },
+  "payment-notice": {
+   "before": true,
+   "after": false,
+   "supabaseCheck": false
+  }
+ },
+ "normal": {
+  "homes": {
+   "before": true,
+   "after": true
+  },
+  "reviews": {
+   "before": true,
+   "after": true
+  },
+  "own-bookings": {
+   "before": true,
+   "after": true
+  },
+  "book": {
+   "before": true,
+   "after": true
+  },
+  "coupon": {
+   "before": true,
+   "after": true
+  },
+  "phone": {
+   "before": true,
+   "after": true
+  },
+  "note": {
+   "before": true,
+   "after": true
+  },
+  "message": {
+   "before": true,
+   "after": true
+  },
+  "invoice": {
+   "before": true,
+   "after": true
+  },
+  "cancel": {
+   "before": true,
+   "after": true
+  },
+  "door-code": {
+   "before": true,
+   "after": true
+  },
+  "id-scan": {
+   "before": true,
+   "after": true
+  },
+  "review": {
+   "before": true,
+   "after": true
+  },
+  "host-list": {
+   "before": true,
+   "after": true
+  },
+  "host-invoices": {
+   "before": true,
+   "after": true
+  },
+  "host-messages": {
+   "before": true,
+   "after": true
+  },
+  "host-reply": {
+   "before": true,
+   "after": true
+  },
+  "host-cancel": {
+   "before": true,
+   "after": true
+  },
+  "host-codes": {
+   "before": true,
+   "after": true
+  },
+  "payment": {
+   "before": true,
+   "after": true
+  }
+ }
+}

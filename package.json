@@ -1,0 +1,12 @@
+{
+  "name": "app-safety-check",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  }
+}

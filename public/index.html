@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>App Safety Check: 15 ways into an app that was built fast | Adnane R. Automations</title>
+  <meta name="description" content="A booking app on a Supabase database with 15 holes. Run the attacks yourself, see what gets out, and see the repaired version stop them. Demo with made-up data." />
+  <link rel="canonical" href="https://adnaneautomations.com/demos/app-safety-check/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://adnaneautomations.com/demos/app-safety-check/" />
+  <meta property="og:title" content="App Safety Check: 15 ways into an app that was built fast" />
+  <meta property="og:description" content="Run the attacks yourself, see what gets out, and see the repaired version stop them. Demo with made-up data." />
+  <meta property="og:image" content="https://adnaneautomations.com/demos/app-safety-check/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="demo.css?v=1" />
+  <style>
+    .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .nums > div { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px; } .nums b { display: flex; align-items: baseline; gap: 10px; font: 600 2rem/1.1 var(--head); font-variant-numeric: tabular-nums; } .nums b i { font: 400 1.1rem/1 var(--body); color: var(--ink-faint); } .nums .bad { color: var(--bad); } .nums .ok { color: var(--ok); } .nums > div > span { display: block; margin-top: 6px; color: var(--ink-soft); font-size: .93rem; line-height: 1.45; }
+    @media (max-width: 760px) { .nums { grid-template-columns: minmax(0, 1fr); } }
+    .a { border-top: 1px solid var(--line); padding: 16px 0; } .a:last-child { padding-bottom: 0; } .a__top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; } .a__top > div { min-width: 0; } .a__top .btn { flex: none; } .a h4 { margin: 0; font: 700 1rem/1.4 var(--body); } .a p { margin: 3px 0 0; color: var(--ink-soft); font-size: .95rem; }
+    .group { font-size: 1.02rem; margin: 26px 0 12px; } .group:first-of-type { margin-top: 18px; }
+    .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; } .side { border-radius: 12px; padding: 14px 16px; min-width: 0; font-size: .93rem; } .side--in { background: var(--bad-soft); } .side--out { background: var(--ok-soft); } .side h5 { margin: 0 0 6px; font: 700 .93rem/1.4 var(--body); } .side--in h5 { color: var(--bad); } .side--out h5 { color: var(--ok); } .side p { margin: 0; color: var(--ink); overflow-wrap: anywhere; } .side table { font-size: .86rem; } .side th, .side td { border-color: rgba(13, 33, 55, .12); padding: 6px 12px 6px 0; min-width: 74px; } .side th { color: var(--ink-soft); }
+    @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+    .more { margin-top: 10px; } .more summary { cursor: pointer; color: var(--accent-deep); font-size: .93rem; } .more pre { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 8px; } .more h5 { margin: 14px 0 0; font: 700 .9rem/1.3 var(--body); }
+    .checks { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; } .checks li { color: var(--ink-soft); padding-left: 24px; position: relative; font-size: .95rem; } .checks li::before { content: '✓'; position: absolute; left: 0; color: var(--ok); font-weight: 700; } .checks li.no::before { content: '✕'; color: var(--bad); }
+    @media (max-width: 760px) { .checks { grid-template-columns: minmax(0, 1fr); } }
+    select { font: inherit; font-size: .95rem; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); max-width: 100%; } #sql { font: 400 .9rem/1.6 var(--mono); min-height: 104px; margin: 12px 0; }
+    .grid table { font-size: .9rem; } .grid td, .grid th { white-space: nowrap; padding-right: 18px; } .grid td:first-child, .grid th:first-child { white-space: normal; }
+    .load { height: 4px; border-radius: 4px; background: var(--bg-2); overflow: hidden; margin-top: 12px; } .load i { display: block; height: 100%; width: 0; background: var(--accent-deep); transition: width .2s; }
+    @media (max-width: 560px) { .a__top { flex-direction: column; gap: 10px; } }
+    .q { font: 600 1.25rem/1.35 var(--head); margin: 0 0 10px; } .side small { display: block; margin-top: 8px; font-size: .84rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><span class="top__side"><a class="top__back" href="https://adnaneautomations.com/#demos">← All demos</a><a class="btn btn--main top__ask" href="https://adnaneautomations.com/#contact">Contact me</a></span></div></header>
+  <main class="page">
+    <span class="tag">Demo with made-up data</span>
+    <h1>App Safety Check</h1>
+    <p class="q">Is your AI-built app safe for real customers?</p>
+    <p class="lead">Quillmere Stays rents out holiday homes with an app that was built fast. Every button works. But a stranger can read the guest list and get the door codes, and any guest can book a week for $1. Run the attacks yourself, then see the repaired version stop them.</p>
+    <dl class="facts"><div><dt>Built with</dt><dd>PostgreSQL, with the user roles and row rules of Supabase</dd></div><div><dt>Useful when</dt><dd>Your app came from an AI app builder, and real customers are next</dd></div><div><dt>Test result</dt><dd>15 of 15 attacks stopped, 20 of 20 normal actions still work</dd></div></dl>
+
+    <section class="panel">
+      <div class="nums">
+        <div><b><span class="bad">15</span><i>→</i><span class="ok">0</span></b><span>attacks that get in, before and after the repair</span></div>
+        <div><b><span class="ok">20</span><i>→</i><span class="ok">20</span></b><span>normal actions of guests and the host that work, before and after</span></div>
+        <div><b>7<i>of 15</i></b><span>holes that Supabase's own automatic check points at. The others need someone who tries them</span></div>
+      </div>
+      <div class="row" style="margin-top:18px"><button class="btn btn--main" id="all" type="button">Run all 15 attacks now</button><a class="btn" href="report.html">See the report a client gets</a></div>
+      <p class="muted" id="state" style="margin:12px 0 0" aria-live="polite">This starts a real database inside your browser, about 6 MB. Nothing you do here leaves this page.</p>
+      <div class="load" id="load" hidden><i></i></div>
+    </section>
+
+    <section class="panel">
+      <h2>The attacks</h2>
+      <p class="muted" style="margin:0">Each one runs on both versions of the app, so you see what gets out and what stops it.</p>
+      <h3 class="group">Without an account</h3><div id="stranger"><article class="a" data-attack="messages"><div class="a__top"><div><h4>Read every private message</h4><p>Anyone on the internet can read who travels alone, whose house is empty and where the spare key is.</p></div><button class="btn" type="button" aria-label="Try it: Read every private message">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>select sent_by, body from messages order by id</pre><h5>The table now has row rules: a guest sees only their own messages, a stranger sees none.</h5><pre>alter table public.messages enable row level security;
+revoke all on public.messages from anon;
+create policy &quot;Own messages&quot; on public.messages for select to authenticated using (guest_id = (select auth.uid()));
+create policy &quot;Write to the host&quot; on public.messages for insert to authenticated with check (guest_id = (select auth.uid()) and sent_by = 'guest');
+revoke update, delete on public.messages from authenticated;</pre></details></article><article class="a" data-attack="booking-list"><div class="a__top"><div><h4>Copy the guest list</h4><p>Names, email addresses, phone numbers and travel dates of all guests, without an account.</p></div><button class="btn" type="button" aria-label="Try it: Copy the guest list">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>select full_name, email, phone, home, check_in, check_out from booking_list</pre><h5>The list now follows the rules of the tables behind it. Before, it skipped them.</h5><pre>-- a view reads with the rights of its owner unless you say otherwise
+alter view public.booking_list set (security_invoker = on);
+revoke all on public.booking_list from anon;</pre></details></article><article class="a" data-attack="door-codes"><div class="a__top"><div><h4>Get the door codes</h4><p>The code of every front door, for anyone who asks.</p></div><button class="btn" type="button" aria-label="Try it: Get the door codes">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>select h.name as home, h.town, d.code
+from door_codes d join homes h on h.id = d.home_id</pre><h5>A guest gets the code of their own home, only during their paid stay.</h5><pre>drop policy &quot;Read door codes&quot; on public.door_codes;
+-- only during a paid stay: the guest before you may still be inside the day before
+create policy &quot;Code of your own stay&quot; on public.door_codes for select to authenticated using (exists (
+  select 1 from public.bookings b where b.home_id = door_codes.home_id and b.guest_id = (select auth.uid())
+    and b.status = 'paid' and current_date between b.check_in and b.check_out));</pre></details></article><article class="a" data-attack="id-scans"><div class="a__top"><div><h4>List the passport scans</h4><p>The file list of all ID scans, in a storage folder that is open to the public.</p></div><button class="btn" type="button" aria-label="Try it: List the passport scans">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>select name as file from storage.objects where bucket_id = 'guest-ids'
+
+-- open the public address of a file
+GET /storage/guest-ids/00000000-0000-4000-8000-000000000002/passport-mia-torrance.jpg</pre><h5>The folder is private, and each guest can reach only their own files. The host sees all of them.</h5><pre>update storage.buckets set public = false where id = 'guest-ids';
+drop policy &quot;Read ID scans&quot; on storage.objects; drop policy &quot;Upload ID scan&quot; on storage.objects;
+-- each guest has a folder with their own id as its name
+create policy &quot;Read own ID scan&quot; on storage.objects for select to authenticated using (bucket_id = 'guest-ids' and (storage.foldername(name))[1] = (select auth.uid())::text);
+create policy &quot;Upload own ID scan&quot; on storage.objects for insert to authenticated with check (bucket_id = 'guest-ids' and name not like '%..%' and (storage.foldername(name))[1] = (select auth.uid())::text);</pre></details></article><article class="a" data-attack="cancel"><div class="a__top"><div><h4>Cancel someone else's holiday</h4><p>Booking numbers just count up, so one small script can cancel them all.</p></div><button class="btn" type="button" aria-label="Try it: Cancel someone else's holiday">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>select cancel_booking(102)</pre><h5>The function now checks who is asking. A guest can cancel only their own booking, before the stay starts.</h5><pre>-- a guest: only their own booking, and only before the stay starts. The host: any booking
+create or replace function public.cancel_booking(booking int) returns text language plpgsql security definer set search_path = '' as $$
+begin
+  update public.bookings set status = 'cancelled' where id = booking and status &lt;&gt; 'cancelled' and (
+    (guest_id = auth.uid() and check_in &gt; current_date)
+    or exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
+  if not found then raise exception 'You cannot cancel this booking'; end if;
+  return 'cancelled';
+end $$;
+revoke execute on function public.cancel_booking(int) from public, anon;
+grant execute on function public.cancel_booking(int) to authenticated;</pre></details></article><article class="a" data-attack="secret-key"><div class="a__top"><div><h4>Use the secret key from the page</h4><p>The key that skips every row rule was inside the code that each visitor downloads.</p></div><button class="btn" type="button" aria-label="Try it: Use the secret key from the page">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>-- read config.js, which every visitor downloads
+
+select billed_to, amount from invoices order by id</pre><h5>The key was replaced and the new one stays on the server. The old one is refused.</h5><pre>-- Not a change in the database: the key was replaced and the new one stays on the server.
+-- See app/config.after.js. Taking the old key out of the page alone is not enough, because it was public already.
+select 'key replaced' as done;</pre></details></article><article class="a" data-attack="coupons"><div class="a__top"><div><h4>Find the staff discount</h4><p>All discount codes were readable, including 70% off for staff.</p></div><button class="btn" type="button" aria-label="Try it: Find the staff discount">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>select code, percent, note from coupons</pre><h5>Nobody can list the codes, and the staff code no longer works for guests.</h5><pre>-- nobody can list the codes any more. A code that a guest types is still checked when they book
+drop policy &quot;Read coupons&quot; on public.coupons;
+revoke all on public.coupons from anon, authenticated;
+alter table public.coupons add column staff_only boolean not null default false;
+update public.coupons set staff_only = true where code = 'STAFF70';
+create function private.check_coupon() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.jwt() -&gt;&gt; 'role' = 'service_role' then return new; end if;
+  if new.coupon is not null and not exists (select 1 from public.coupons where code = new.coupon and not staff_only) then raise exception 'This code is not valid'; end if;
+  return new;
+end $$;
+create trigger check_coupon before insert on public.bookings for each row execute function private.check_coupon();</pre></details></article><article class="a" data-attack="payment-notice"><div class="a__top"><div><h4>Send a fake payment notice</h4><p>Anyone could tell the app &quot;this booking is paid&quot;, and it believed them.</p></div><button class="btn" type="button" aria-label="Try it: Send a fake payment notice">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>POST /payment-notice
+{&quot;type&quot;:&quot;paid&quot;,&quot;id&quot;:&quot;fake-1&quot;,&quot;level&quot;:&quot;high&quot;,&quot;booking&quot;:104,&quot;amount&quot;:190}</pre><h5>Notices without the signature of the payment company are refused, and a real one counts once.</h5><pre>-- the check is in app/payment-notice.after.js. This table makes sure each notice counts once, and keeps the ones that do not fit
+create table private.payment_notices (id text primary key, booking int, amount numeric(8,2), result text not null, received_at timestamptz not null default now());
+grant usage on schema private to service_role; grant insert, select on private.payment_notices to service_role;</pre></details></article></div>
+      <h3 class="group">As Rex, a guest with a normal account</h3><div id="rex"><article class="a" data-attack="own-role"><div class="a__top"><div><h4>Make yourself an admin</h4><p>A guest changes one word in their own profile and sees every booking.</p></div><button class="btn" type="button" aria-label="Try it: Make yourself an admin">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>update profiles set role = 'admin' where id = '00000000-0000-4000-8000-000000000001'
+
+select id, home_id, check_in, total, status from bookings order by id</pre><h5>Guests can change their name and phone number, and nothing else in their profile.</h5><pre>-- a rule for rows cannot protect one column, a right on columns can
+revoke update on public.profiles from anon, authenticated;
+grant update (full_name, phone) on public.profiles to authenticated;</pre></details></article><article class="a" data-attack="admins"><div class="a__top"><div><h4>Become an admin through the account settings</h4><p>The app trusted a field that every user can edit. It opens the names and home addresses on all invoices.</p></div><button class="btn" type="button" aria-label="Try it: Become an admin through the account settings">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>-- change your own account settings
+auth.updateUser({ data: {&quot;role&quot;:&quot;admin&quot;} })
+
+select id, billed_to, amount from invoices order by id</pre><h5>Who is an admin is now read from a place that users cannot change.</h5><pre>-- user_metadata can be changed by the user, so it must not decide anything
+create function private.is_admin() returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.profiles where id = auth.uid() and role = 'admin') $$;
+grant usage on schema private to authenticated; revoke execute on function private.is_admin() from public; grant execute on function private.is_admin() to authenticated;
+drop policy &quot;Admins see all invoices&quot; on public.invoices; drop policy &quot;Admins see all bookings&quot; on public.bookings;
+create policy &quot;Admins see all invoices&quot; on public.invoices for select to authenticated using ((select private.is_admin()));
+create policy &quot;Admins see all bookings&quot; on public.bookings for select to authenticated using ((select private.is_admin()));
+create policy &quot;Admins see all profiles&quot; on public.profiles for select to authenticated using ((select private.is_admin()));
+create policy &quot;Admins read messages&quot; on public.messages for select to authenticated using ((select private.is_admin()));
+create policy &quot;Admins answer messages&quot; on public.messages for insert to authenticated with check ((select private.is_admin()) and sent_by = 'host');
+create policy &quot;Admins see door codes&quot; on public.door_codes for select to authenticated using ((select private.is_admin()));
+create policy &quot;Admins read ID scans&quot; on storage.objects for select to authenticated using (bucket_id = 'guest-ids' and (select private.is_admin()));</pre></details></article><article class="a" data-attack="invoice-number"><div class="a__top"><div><h4>Open another guest's invoice</h4><p>Change the number in the address and you see the name and home address of the next guest.</p></div><button class="btn" type="button" aria-label="Try it: Open another guest's invoice">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>select id, billed_to, amount from get_invoice(802)</pre><h5>The function follows the same rules as the table: only your own invoices.</h5><pre>-- without &quot;security definer&quot; the function follows the rules of the table: own invoices only
+create or replace function public.get_invoice(invoice int) returns setof public.invoices language sql stable security invoker set search_path = '' as $$
+  select * from public.invoices where id = invoice $$;
+revoke execute on function public.get_invoice(int) from public, anon;
+grant execute on function public.get_invoice(int) to authenticated;</pre></details></article><article class="a" data-attack="price"><div class="a__top"><div><h4>Pay $1 for a week</h4><p>The price came from the browser, so the guest could choose it.</p></div><button class="btn" type="button" aria-label="Try it: Pay $1 for a week">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>insert into bookings (guest_id, home_id, check_in, check_out, total)
+values ('00000000-0000-4000-8000-000000000001', 3, current_date + 50, current_date + 57, 1)
+returning id, check_in, check_out, total, status</pre><h5>The database works out the price itself. The booking is made, at the real price.</h5><pre>-- the app may send a total, but the database works it out again
+create function private.set_price() returns trigger language plpgsql security definer set search_path = '' as $$
+declare price int; off int := 0;
+begin
+  if auth.jwt() -&gt;&gt; 'role' = 'service_role' then return new; end if;
+  select price_night into price from public.homes where id = new.home_id;
+  if new.coupon is not null then
+    select percent into off from public.coupons where code = new.coupon;
+  end if;
+  new.total := (new.check_out - new.check_in) * price * (100 - coalesce(off, 0)) / 100.0;
+  new.status := 'pending';
+  return new;
+end $$;
+create trigger set_price before insert on public.bookings for each row execute function private.set_price();</pre></details></article><article class="a" data-attack="paid"><div class="a__top"><div><h4>Mark your own booking as paid</h4><p>The guest gets the house and the owner gets nothing.</p></div><button class="btn" type="button" aria-label="Try it: Mark your own booking as paid">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>update bookings set status = 'paid' where id = 105
+returning id, total, status</pre><h5>Only the server can mark a booking as paid. Guests can still change their note.</h5><pre>-- only the server marks a booking as paid. A guest can still change the note
+revoke update on public.bookings from anon, authenticated;
+grant update (note) on public.bookings to authenticated;</pre></details></article><article class="a" data-attack="reviews"><div class="a__top"><div><h4>Write a bad review as someone else</h4><p>One star in another guest's name, for a home the writer never stayed in.</p></div><button class="btn" type="button" aria-label="Try it: Write a bad review as someone else">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>insert into reviews (home_id, guest_id, stars, body)
+values (1, '00000000-0000-4000-8000-000000000002', 1, 'Awful. Never again.')
+returning stars, body</pre><h5>You can only review as yourself, and only a home where your paid stay is over.</h5><pre>drop policy &quot;Write a review&quot; on public.reviews;
+create policy &quot;Review your own stay&quot; on public.reviews for insert to authenticated with check (guest_id = (select auth.uid()) and exists (
+  select 1 from public.bookings b where b.home_id = reviews.home_id and b.guest_id = (select auth.uid()) and b.status = 'paid' and b.check_out &lt;= current_date));</pre></details></article><article class="a" data-attack="double-booking"><div class="a__top"><div><h4>Book a home that is already taken</h4><p>Two families stand in front of the same door.</p></div><button class="btn" type="button" aria-label="Try it: Book a home that is already taken">Try it</button></div><div class="two" aria-live="polite" hidden></div><details class="more"><summary>The attack and the repair</summary><h5>What is sent</h5><pre>insert into bookings (guest_id, home_id, check_in, check_out, total)
+values ('00000000-0000-4000-8000-000000000001', 3, current_date + 11, current_date + 13, 420)
+returning id, home_id, check_in, check_out</pre><h5>The database itself refuses a second booking for the same nights.</h5><pre>-- the database refuses two bookings of one home for the same night, also when they arrive at the same moment
+create extension if not exists btree_gist with schema extensions;
+alter table public.bookings add constraint one_guest_per_night exclude using gist (home_id with =, daterange(check_in, check_out) with &amp;&amp;) where (status &lt;&gt; 'cancelled');</pre></details></article></div>
+    </section>
+
+    <section class="panel">
+      <h2>How this works for your app</h2>
+      <ul class="plain">
+        <li>First I only look. The attacks run on a copy with made-up guests, never on your live data.</li>
+        <li>You get <a href="report.html">a report like this one</a>: what is open, who can use it, the proof and the repair, with the most urgent on top.</li>
+        <li>Then I repair, and run the same attacks and the normal actions again before anything goes live.</li>
+        <li>You keep the attacks as tests. They run again after each change, so a new feature does not open an old hole.</li>
+      </ul>
+      <p style="margin:16px 0 0">Tell me what your app does and which builder made it, and I will tell you what I would check first. I am Adnane, a freelancer from Madrid: Top Rated Plus on Upwork, with 85 finished projects.</p>
+      <p class="row" style="margin:16px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your app</a></p>
+    </section>
+
+    <section class="panel">
+      <h2>What still has to work</h2>
+      <p style="margin:0">Closing everything would stop the attacks too, and the business with them. So these 20 normal actions run on the repaired app as well.</p>
+      <ul class="checks" id="normal"><li data-normal="homes">A visitor sees the homes and prices</li><li data-normal="reviews">A visitor reads the reviews</li><li data-normal="own-bookings">A guest sees their own bookings</li><li data-normal="book">A guest books a home</li><li data-normal="coupon">A guest books with the welcome code</li><li data-normal="phone">A guest changes their phone number</li><li data-normal="note">A guest adds a note to a booking</li><li data-normal="message">A guest writes to the host and sees the message</li><li data-normal="invoice">A guest opens their own invoice</li><li data-normal="cancel">A guest cancels their own booking</li><li data-normal="door-code">A guest gets the door code during their stay</li><li data-normal="id-scan">A guest uploads their ID</li><li data-normal="review">A guest reviews a stay that is over</li><li data-normal="host-list">The host sees all bookings with names</li><li data-normal="host-invoices">The host sees all invoices</li><li data-normal="host-messages">The host reads all messages</li><li data-normal="host-reply">The host answers a guest</li><li data-normal="host-cancel">The host cancels a booking</li><li data-normal="host-codes">The host sees all door codes</li><li data-normal="payment">A real payment notice marks the booking as paid</li></ul>
+      <div class="row" style="margin-top:16px"><button class="btn" id="run-normal" type="button">Run them on the repaired app</button><span class="muted" id="normal-state" aria-live="polite"></span></div>
+    </section>
+
+    <section class="panel">
+      <h2>Try to break the repaired app</h2>
+      <p style="margin:0">For developers: write your own request in SQL, and try to see a name, a door code or an invoice of someone else. Not a developer? Pick an example.</p>
+      <div class="row" style="margin-top:14px"><select id="who" aria-label="Who sends the request"><option value="rex">as Rex, a guest</option><option value="stranger">as a stranger</option></select><select id="version" aria-label="Version of the app"><option value="after">on the repaired app</option><option value="before">on the open app</option></select><select id="example" aria-label="Examples"><option value="">Examples</option></select></div>
+      <textarea id="sql" spellcheck="false" aria-label="Your request in SQL">select * from bookings</textarea>
+      <button class="btn btn--main" id="run-sql" type="button">Send it</button>
+      <div id="answer" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <h2>What the automatic check sees</h2>
+      <p style="margin-top:0">Supabase has a good check of its own, and it is free: run it first. It reads how the tables are set up. It does not know that a guest must not choose the price, or that a door code is private.</p>
+      <div class="grid"><table><thead><tr><th>Hole</th><th>Automatic check</th><th>Trying it out</th></tr></thead><tbody><tr><td>Read every private message</td><td>Points at it</td><td>Gets in</td></tr><tr><td>Copy the guest list</td><td>Points at it</td><td>Gets in</td></tr><tr><td>Get the door codes</td><td>Silent</td><td>Gets in</td></tr><tr><td>List the passport scans</td><td>Points at it</td><td>Gets in</td></tr><tr><td>Cancel someone else's holiday</td><td>Points at it</td><td>Gets in</td></tr><tr><td>Use the secret key from the page</td><td>Silent</td><td>Gets in</td></tr><tr><td>Make yourself an admin</td><td>Silent</td><td>Gets in</td></tr><tr><td>Become an admin through the account settings</td><td>Points at it</td><td>Gets in</td></tr><tr><td>Open another guest's invoice</td><td>Points at it</td><td>Gets in</td></tr><tr><td>Pay $1 for a week</td><td>Silent</td><td>Gets in</td></tr><tr><td>Mark your own booking as paid</td><td>Silent</td><td>Gets in</td></tr><tr><td>Write a bad review as someone else</td><td>Points at it</td><td>Gets in</td></tr><tr><td>Find the staff discount</td><td>Silent</td><td>Gets in</td></tr><tr><td>Book a home that is already taken</td><td>Silent</td><td>Gets in</td></tr><tr><td>Send a fake payment notice</td><td>Silent</td><td>Gets in</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>How it was tested</h2>
+      <ul class="plain">
+        <li>All 15 attacks work on the open version. None works on the repaired one.</li>
+        <li>Each repair was left out once. Every time exactly its own attack worked again, so none of the repairs is there for show.</li>
+        <li>52 more tries to get around the repairs were refused: the staff discount, writing as the host, a door code ten days too early, and others.</li>
+        <li>Then a second reviewer attacked the repaired app. That found four smaller holes and three things the host could no longer do. All are fixed, and part of the tests now.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>What this demo does not show</h2>
+      <ul class="plain">
+        <li>The app, its guests and their data are made up, and the holes were put in on purpose. They are common ones.</li>
+        <li>It runs on PostgreSQL with Supabase's roles, sign-in functions and storage tables copied in small. It is not connected to a Supabase project.</li>
+        <li>Nobody can promise that an app has no other holes. A check finds what it looks for.</li>
+      </ul>
+      <p class="row" style="margin:18px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your app</a><a class="btn" href="https://github.com/AdnaneRkik/app-safety-check">Read the code</a></p>
+    </section>
+  </main>
+  <footer class="foot">Built by Adnane Rkik. Not affiliated with Supabase.</footer>
+  <script type="module" src="page.js?v=1"></script>
+</body>
+</html>
