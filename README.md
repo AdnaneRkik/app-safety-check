@@ -4,7 +4,7 @@ A holiday-home booking app that was built fast, on a Supabase-style PostgreSQL d
 
 **Try it:** https://adnaneautomations.com/demos/app-safety-check/ ([sample report](https://adnaneautomations.com/demos/app-safety-check/report.html))
 
-The app, its guests and their data are made up, and the holes were put in on purpose.
+The app is an example with sample guests and data, and the holes were put in on purpose.
 
 | | Open version | Repaired version |
 |---|---|---|
