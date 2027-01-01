@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sample report: safety check of Quillmere Stays | Adnane R. Automations</title><meta name="robots" content="noindex" />
-<meta name="description" content="A sample of the report that comes with an app safety check. For an example app." />
+<meta name="description" content="A sample of the report that comes with an app safety check. The app is an example." />
 <link rel="icon" type="image/png" href="/assets/favicon.png" /><link rel="stylesheet" href="demo.css?v=1" />
 <style>
 .page { max-width: 860px; } .panel h3 { font-size: 1.08rem; line-height: 1.35; } .find { margin-bottom: 14px; } .find__top { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; } .find p { margin: 8px 0 0; } .find dl { margin: 14px 0 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 16px; } .find dt { color: var(--ink-faint); font-size: .9rem; } .find dd { margin: 0; } .find pre { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; } td, th { white-space: nowrap; } .list td, .list th { white-space: normal; } .list td:last-child { white-space: nowrap; }
@@ -10,9 +10,9 @@
 </style></head><body>
 <header class="top"><div class="top__in"><a class="top__brand" href="https://adnaneautomations.com/">Adnane R. Automations</a><span class="top__side"><a class="top__back" href="./">← Back to the project</a></span></div></header>
 <main class="page">
-<span class="tag">Sample report for an example app</span>
+<span class="tag">Sample report. The app is an example with sample guests</span>
 <h1>Safety check: Quillmere Stays</h1>
-<p class="lead">Checked on December 30, 2026. 15 ways in were found, and 8 of them need no account. After the repair none of them works, and 20 of 20 normal actions of guests and the host still do.</p>
+<p class="lead">Checked on December 31, 2026. 15 ways in were found, and 8 of them need no account. After the repair none of them works, and 20 of 20 normal actions of guests and the host still do.</p>
 <section class="panel"><h2>What to know first</h2><ul class="plain">
 <li>7 findings are critical: private data of guests was open, or a guest could become an admin.</li>
 <li>5 are high: someone could avoid paying, or change and read what belongs to another guest.</li>
@@ -30,7 +30,7 @@ revoke update, delete on public.messages from authenticated;</pre></dd>
 <dt>Tried again</dt><dd>A stranger gets nothing.<br><span class="muted">Database answer: permission denied for table messages</span></dd></dl></section>
 <section class="panel find" id="booking-list"><div class="find__top"><h3>2. Copy the guest list</h3><span class="pill pill--critical">critical</span></div><p>Names, email addresses, phone numbers and travel dates of all guests, without an account.</p><dl>
 <dt>Who</dt><dd>Nobody needs an account for this</dd>
-<dt>Proof</dt><dd><div class="scroll"><table><tr><th>full name</th><th>email</th><th>phone</th><th>home</th><th>check in</th><th>check out</th></tr><tr><td>Rex…</td><td>rex…</td><td>555…</td><td>The Old Forge</td><td>Nov 20, 2026</td><td>Nov 23, 2026</td></tr><tr><td>Mia…</td><td>mia…</td><td>555…</td><td>Heron Cottage</td><td>Dec 29, 2026</td><td>Jan 3, 2027</td></tr><tr><td>Noe…</td><td>noe…</td><td>555…</td><td>Lantern House</td><td>Jan 9, 2027</td><td>Jan 13, 2027</td></tr></table></div><p class="muted">and 2 more</p></dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>full name</th><th>email</th><th>phone</th><th>home</th><th>check in</th><th>check out</th></tr><tr><td>Rex…</td><td>rex…</td><td>555…</td><td>The Old Forge</td><td>Nov 21, 2026</td><td>Nov 24, 2026</td></tr><tr><td>Mia…</td><td>mia…</td><td>555…</td><td>Heron Cottage</td><td>Dec 30, 2026</td><td>Jan 4, 2027</td></tr><tr><td>Noe…</td><td>noe…</td><td>555…</td><td>Lantern House</td><td>Jan 10, 2027</td><td>Jan 14, 2027</td></tr></table></div><p class="muted">and 2 more</p></dd>
 <dt>Repair</dt><dd>The list now follows the rules of the tables behind it. Before, it skipped them.<pre style="margin-top:8px">-- a view reads with the rights of its owner unless you say otherwise
 alter view public.booking_list set (security_invoker = on);
 revoke all on public.booking_list from anon;</pre></dd>
@@ -62,7 +62,7 @@ select 'key replaced' as done;</pre></dd>
 <dt>Tried again</dt><dd>The old key no longer opens anything.<br><span class="muted">Database answer: Invalid API key</span></dd></dl></section>
 <section class="panel find" id="own-role"><div class="find__top"><h3>6. Make yourself an admin</h3><span class="pill pill--critical">critical</span></div><p>A guest changes one word in their own profile and sees every booking.</p><dl>
 <dt>Who</dt><dd>Any guest with an account can do this</dd>
-<dt>Proof</dt><dd><div class="scroll"><table><tr><th>id</th><th>home id</th><th>check in</th><th>total</th><th>status</th></tr><tr><td>101</td><td>2</td><td>Nov 20, 2026</td><td>285.00</td><td>paid</td></tr><tr><td>102</td><td>1</td><td>Dec 29, 2026</td><td>600.00</td><td>paid</td></tr><tr><td>103</td><td>3</td><td>Jan 9, 2027</td><td>756.00</td><td>paid</td></tr></table></div><p class="muted">and 2 more</p></dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>id</th><th>home id</th><th>check in</th><th>total</th><th>status</th></tr><tr><td>101</td><td>2</td><td>Nov 21, 2026</td><td>285.00</td><td>paid</td></tr><tr><td>102</td><td>1</td><td>Dec 30, 2026</td><td>600.00</td><td>paid</td></tr><tr><td>103</td><td>3</td><td>Jan 10, 2027</td><td>756.00</td><td>paid</td></tr></table></div><p class="muted">and 2 more</p></dd>
 <dt>Repair</dt><dd>Guests can change their name and phone number, and nothing else in their profile.<pre style="margin-top:8px">-- a rule for rows cannot protect one column, a right on columns can
 revoke update on public.profiles from anon, authenticated;
 grant update (full_name, phone) on public.profiles to authenticated;</pre></dd>
@@ -109,7 +109,7 @@ grant execute on function public.get_invoice(int) to authenticated;</pre></dd>
 <dt>Tried again</dt><dd>The invoice of the other guest does not open.<br><span class="muted">Database answer: no rows</span></dd></dl></section>
 <section class="panel find" id="price"><div class="find__top"><h3>10. Pay $1 for a week</h3><span class="pill pill--high">high</span></div><p>The price came from the browser, so the guest could choose it.</p><dl>
 <dt>Who</dt><dd>Any guest with an account can do this</dd>
-<dt>Proof</dt><dd><div class="scroll"><table><tr><th>id</th><th>check in</th><th>check out</th><th>total</th><th>status</th></tr><tr><td>500</td><td>Feb 18, 2027</td><td>Feb 25, 2027</td><td>1.00</td><td>pending</td></tr></table></div></dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>id</th><th>check in</th><th>check out</th><th>total</th><th>status</th></tr><tr><td>500</td><td>Feb 19, 2027</td><td>Feb 26, 2027</td><td>1.00</td><td>pending</td></tr></table></div></dd>
 <dt>Repair</dt><dd>The database works out the price itself. The booking is made, at the real price.<pre style="margin-top:8px">-- the app may send a total, but the database works it out again
 create function private.set_price() returns trigger language plpgsql security definer set search_path = '' as $$
 declare price int; off int := 0;
@@ -164,7 +164,7 @@ create trigger check_coupon before insert on public.bookings for each row execut
 <dt>Tried again</dt><dd>A stranger gets nothing.<br><span class="muted">Database answer: permission denied for table coupons</span></dd></dl></section>
 <section class="panel find" id="double-booking"><div class="find__top"><h3>15. Book a home that is already taken</h3><span class="pill pill--medium">medium</span></div><p>Two families stand in front of the same door.</p><dl>
 <dt>Who</dt><dd>Any guest with an account can do this</dd>
-<dt>Proof</dt><dd><div class="scroll"><table><tr><th>id</th><th>home id</th><th>check in</th><th>check out</th></tr><tr><td>501</td><td>3</td><td>Jan 10, 2027</td><td>Jan 12, 2027</td></tr></table></div></dd>
+<dt>Proof</dt><dd><div class="scroll"><table><tr><th>id</th><th>home id</th><th>check in</th><th>check out</th></tr><tr><td>501</td><td>3</td><td>Jan 11, 2027</td><td>Jan 13, 2027</td></tr></table></div></dd>
 <dt>Repair</dt><dd>The database itself refuses a second booking for the same nights.<pre style="margin-top:8px">-- the database refuses two bookings of one home for the same night, also when they arrive at the same moment
 create extension if not exists btree_gist with schema extensions;
 alter table public.bookings add constraint one_guest_per_night exclude using gist (home_id with =, daterange(check_in, check_out) with &amp;&amp;) where (status &lt;&gt; 'cancelled');</pre></dd>

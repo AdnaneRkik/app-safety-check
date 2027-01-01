@@ -39,6 +39,15 @@ test('a new booking that claims to be paid is stored as pending', () => after.vi
   const r = await app.as('rex', `insert into bookings (guest_id, home_id, check_in, check_out, total, status) values ('${REX}', 2, current_date + 70, current_date + 72, 0, 'paid') returning total, status`);
   assert.deepEqual(r.rows, [{ total: '190.00', status: 'pending' }]);
 }));
+test('a new account gets a guest profile and can book', () => after.visit(async (app) => {
+  people.nina = '00000000-0000-4000-8000-000000000077';
+  try {
+    await app.signUp(people.nina, 'nina@example.com', 'Nina Holt');
+    assert.deepEqual((await app.as('nina', 'select full_name from profiles')).rows, [{ full_name: 'Nina Holt' }]);
+    const r = await app.as('nina', `insert into bookings (guest_id, home_id, check_in, check_out, total) values ('${people.nina}', 2, current_date + 90, current_date + 92, 0) returning total, status`);
+    assert.deepEqual(r.rows, [{ total: '190.00', status: 'pending' }], r.error);
+  } finally { delete people.nina; }
+}));
 test('a cancelled booking frees the nights, and leaves no door code', () => after.visit(async (app) => {
   await app.as('ingrid', 'select cancel_booking(102)');
   assert.equal((await app.as('mia', 'select * from door_codes')).rows.length, 0);
@@ -66,5 +75,5 @@ test('a payment that failed changes nothing, and money for a cancelled booking i
   await app.as('dora', 'select cancel_booking(104)');
   await app.sendNotice(late, await app.signNotice(late));
   assert.equal(await status(), 'cancelled');
-  assert.deepEqual((await app.withKey('demo-secret-key-2', 'select id, result from private.payment_notices')).rows, [{ id: 'l1', result: 'look at this' }]);
+  assert.deepEqual((await app.withKey('sample-secret-key-2', 'select id, result from private.payment_notices')).rows, [{ id: 'l1', result: 'look at this' }]);
 }));

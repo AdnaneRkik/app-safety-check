@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="demo.css?v=1" />
+  <link rel="stylesheet" href="demo.css?v=2" />
   <style>
     .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .nums > div { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px; } .nums b { display: flex; align-items: baseline; gap: 10px; font: 600 2rem/1.1 var(--head); font-variant-numeric: tabular-nums; } .nums b i { font: 400 1.1rem/1 var(--body); color: var(--ink-faint); } .nums .bad { color: var(--bad); } .nums .ok { color: var(--ok); } .nums > div > span { display: block; margin-top: 6px; color: var(--ink-soft); font-size: .93rem; line-height: 1.45; }
     @media (max-width: 760px) { .nums { grid-template-columns: minmax(0, 1fr); } }
@@ -194,7 +194,7 @@ alter table public.bookings add constraint one_guest_per_night exclude using gis
         <li>All 15 attacks work on the open version. None works on the repaired one.</li>
         <li>Each repair was left out once. Every time exactly its own attack worked again, so none of the repairs is there for show.</li>
         <li>52 more tries to get around the repairs were refused: the staff discount, writing as the host, a door code ten days too early, and others.</li>
-        <li>Then a second reviewer attacked the repaired app. That found four smaller holes and three things the host could no longer do. All are fixed, and part of the tests now.</li>
+        <li>Then a second AI review attacked the repaired app. That found four smaller holes and three things the host could no longer do. All are fixed, and part of the tests now.</li>
       </ul>
     </section>
 
@@ -203,9 +203,11 @@ alter table public.bookings add constraint one_guest_per_night exclude using gis
       <ul class="plain">
         <li>The app is an example with sample guests and data, and the holes were put in on purpose. They are common ones.</li>
         <li>It runs on PostgreSQL with Supabase's roles, sign-in functions and storage tables copied in small. It is not connected to a Supabase project.</li>
+        <li>Since October 30, 2026 Supabase no longer opens new tables to its API by itself. Tables from before keep the access they had, and this app is set up like one of those.</li>
+        <li>A door code stays the same after a stay. A real rental needs a new code for each booking.</li>
         <li>Nobody can promise that an app has no other holes. A check finds what it looks for.</li>
       </ul>
-      <p class="row" style="margin:18px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your app</a><a class="btn" href="https://github.com/AdnaneRkik/app-safety-check">Read the code</a></p>
+      <p class="row" style="margin:18px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your app</a><a class="btn" href="https://github.com/AdnaneRkik/app-safety-check">Read the code</a><a class="btn" href="https://adnaneautomations.com/about#faq">Common questions</a></p>
     </section>
   </main>
   <footer class="foot">Built by Adnane Rkik. Not affiliated with Supabase.</footer>

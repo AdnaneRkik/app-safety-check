@@ -49,3 +49,12 @@ create function public.get_invoice(invoice int) returns setof public.invoices la
 insert into storage.buckets values ('guest-ids', 'guest-ids', true);
 create policy "Read ID scans" on storage.objects for select using (bucket_id = 'guest-ids');
 create policy "Upload ID scan" on storage.objects for insert to authenticated with check (bucket_id = 'guest-ids');
+
+-- A new account gets its guest profile by itself.
+create function public.handle_new_user() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.profiles (id, full_name, email) values (new.id, coalesce(new.raw_user_meta_data->>'name', new.email), new.email);
+  return new;
+end $$;
+create trigger new_user_gets_profile after insert on auth.users for each row execute function public.handle_new_user();
+revoke execute on function public.handle_new_user() from public, anon, authenticated;

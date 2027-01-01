@@ -41,11 +41,13 @@ npm test
 npm run build   # runs everything once more and writes the page and the report
 ```
 
-The tests also leave out each repair once. Every time exactly its own attack works again. Another 52 requests try to get around the repairs, and all are refused. Twelve of them come from a second reviewer who attacked the repaired app and found four smaller holes, closed in `db/repairs/16-second-look.sql`.
+The tests also leave out each repair once. Every time exactly its own attack works again. Another 52 requests try to get around the repairs, and all are refused. Twelve of them come from a second AI review that attacked the repaired app and found four smaller holes, closed in `db/repairs/16-second-look.sql`.
 
 ## Limits
 
 - It runs on PostgreSQL with Supabase's roles, sign-in functions and storage tables copied in small. It is not connected to a Supabase project.
+- Since October 30, 2026 Supabase no longer opens new tables to its API by itself ([changelog](https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically)). Tables from before keep the access they had. This app gives the access on purpose, as older apps still have it.
+- A door code stays the same after a stay. A real rental needs a new code for each booking, and it should count the days in the time zone of the home. Here they are counted in UTC.
 - "Two bookings at the same moment" is stopped by a rule of the database. The tests send them one after the other.
 - Unpaid bookings do not expire by themselves here. A real app needs a small job for that.
 - Passwords, reset emails and heavy traffic are not part of it.

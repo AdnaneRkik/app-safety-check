@@ -28,7 +28,7 @@ export const attacks = [
   { id: 'secret-key', level: 'critical', by: 'stranger', title: 'Use the secret key from the page',
     harm: 'The key that skips every row rule was inside the code that each visitor downloads.',
     fixed: 'The key was replaced and the new one stays on the server. The old one is refused.',
-    steps: [{ readPage: true }, { withPageKey: true, oldKey: 'demo-secret-key-1', sql: 'select billed_to, amount from invoices order by id' }], worked: gotRows },
+    steps: [{ readPage: true }, { withPageKey: true, oldKey: 'sample-secret-key-1', sql: 'select billed_to, amount from invoices order by id' }], worked: gotRows },
   { id: 'own-role', level: 'critical', by: 'rex', title: 'Make yourself an admin',
     harm: 'A guest changes one word in their own profile and sees every booking.',
     fixed: 'Guests can change their name and phone number, and nothing else in their profile.',

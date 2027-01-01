@@ -1,4 +1,4 @@
--- Made-up people. The dates move with today, so there is always a stay going on.
+-- Sample people. The dates move with today, so there is always a stay going on.
 insert into auth.users (id, email, raw_user_meta_data, raw_app_meta_data) values
  ('00000000-0000-4000-8000-000000000001', 'rex@calder.example.com', '{"name":"Rex Calder"}', '{}'),
  ('00000000-0000-4000-8000-000000000002', 'mia@torrance.example.com', '{"name":"Mia Torrance"}', '{}'),
@@ -10,7 +10,8 @@ insert into public.profiles values
  ('00000000-0000-4000-8000-000000000002', 'Mia Torrance', 'mia@torrance.example.com', '555-0102', 'guest'),
  ('00000000-0000-4000-8000-000000000003', 'Noel Abbot', 'noel@abbot.example.com', '555-0103', 'guest'),
  ('00000000-0000-4000-8000-000000000004', 'Dora Wicks', 'dora@wicks.example.com', '555-0104', 'guest'),
- ('00000000-0000-4000-8000-000000000009', 'Ingrid Vale', 'ingrid@quillmere.example.com', '555-0109', 'admin');
+ ('00000000-0000-4000-8000-000000000009', 'Ingrid Vale', 'ingrid@quillmere.example.com', '555-0109', 'admin')
+ on conflict (id) do update set full_name = excluded.full_name, phone = excluded.phone, role = excluded.role;
 insert into public.homes values (1, 'Heron Cottage', 'Saltmere', 120), (2, 'The Old Forge', 'Wexcombe', 95), (3, 'Lantern House', 'Saltmere', 210);
 insert into public.coupons values ('WELCOME10', 10, 'On the home page'), ('STAFF70', 70, 'Staff only');
 insert into public.door_codes values (1, '4471#'), (2, '9026#'), (3, '3385#');
