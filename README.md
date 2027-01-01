@@ -1,5 +1,7 @@
 # App Safety Check
 
+[![Tests](https://github.com/AdnaneRkik/app-safety-check/actions/workflows/tests.yml/badge.svg)](https://github.com/AdnaneRkik/app-safety-check/actions/workflows/tests.yml)
+
 A holiday-home booking app that was built fast, on a Supabase-style PostgreSQL database. Every button works, and there are 15 ways in. This repository attacks it, repairs it and proves both.
 
 **Try it:** https://adnaneautomations.com/demos/app-safety-check/ ([sample report](https://adnaneautomations.com/demos/app-safety-check/report.html))
